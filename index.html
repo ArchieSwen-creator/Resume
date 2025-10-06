@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume Builder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f4f7fc;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: #1e2a44;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, #3b82f6, #7e22ce);
+            color: #ffffff;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.125rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .controls select,
+        .controls input[type="number"] {
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            background: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .controls select:focus,
+        .controls input[type="number"]:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            outline: none;
+        }
+
+        .font-size-control {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .font-size-control label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #1e2a44;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            gap: 2rem;
+        }
+
+        @media (min-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr 1.5fr;
+            }
+        }
+
+        /* Form Section */
+        .form-section {
+            background: #ffffff;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-section:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .form-section h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #1e2a44;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #3b82f6;
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #1e2a44;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            background: #f9fafb;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .skill-input-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-section button {
+            background: #3b82f6;
+            color: #ffffff;
+        }
+
+        .form-section button:hover {
+            background: #2563eb;
+        }
+
+        .remove-picture {
+            background: #ef4444;
+            margin-top: 0.75rem;
+        }
+
+        .remove-picture:hover {
+            background: #dc2626;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .form-actions button {
+            flex: 1;
+            padding: 1rem;
+        }
+
+        .form-actions button:first-child {
+            background: #ef4444;
+        }
+
+        .form-actions button:first-child:hover {
+            background: #dc2626;
+        }
+
+        .form-actions button:last-child {
+            background: #1e2a44;
+        }
+
+        .form-actions button:last-child:hover {
+            background: #111827;
+        }
+
+        /* Preview Section */
+        .preview-section {
+            background: #ffffff;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .preview-section:hover {
+            transform: translateY(-4px);
+        }
+
+        #resume-preview {
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 1.5rem;
+            background: #ffffff;
+            border-radius: 0.75rem;
+        }
+
+        .personal-info {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .personal-info h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e2a44;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+
+        #preview-summary-section h2,
+        #preview-education-section h2,
+        #preview-experience-section h2,
+        #preview-skills-section h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+
+        #preview-summary {
+            line-height: 1.75;
+            color: #4b5563;
+        }
+
+        #preview-education > div,
+        #preview-experience > div {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f9fafb;
+            border-radius: 0.5rem;
+        }
+
+        #preview-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        #preview-skills span {
+            padding: 0.5rem 1rem;
+            background: #e5e7eb;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            color: #1e2a44;
+            transition: background 0.3s ease;
+        }
+
+        #preview-skills span:hover {
+            background: #d1d5db;
+        }
+
+        #profile-picture-preview img {
+            max-width: 100px;
+            max-height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #3b82f6;
+            margin-bottom: 1rem;
+        }
+
+        /* Skills */
+        #skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: #dbeafe;
+            color: #1e40af;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .skill-tag button {
+            background: none;
+            color: #1e40af;
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .skill-tag button:hover {
+            color: #1e3a8a;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Export Modal */
+        #export-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        #export-modal-content {
+            background: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #4b5563;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: #1e2a44;
+        }
+
+        #export-modal-content h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #1e2a44;
+            margin-bottom: 1.5rem;
+        }
+
+        .export-options {
+            padding: 1.5rem;
+            background: #f9fafb;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .export-options h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #1e2a44;
+            margin-bottom: 1rem;
+        }
+
+        .export-options .form-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .export-options label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #1e2a44;
+            flex: 0 0 120px;
+        }
+
+        .export-options select,
+        .export-options input[type="number"] {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            background: #ffffff;
+        }
+
+        .export-options input[type="checkbox"] {
+            width: auto;
+        }
+
+        #export-print-preview {
+            background: #ffffff;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            max-height: 50vh;
+            overflow-y: auto;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            justify-content: flex-end;
+        }
+
+        .modal-actions .print-button,
+        .modal-actions .cancel-button {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.875rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-actions .print-button {
+            background: #10b981;
+            color: #ffffff;
+        }
+
+        .modal-actions .print-button:hover {
+            background: #059669;
+        }
+
+        .modal-actions .cancel-button {
+            background: #6b7280;
+            color: #ffffff;
+        }
+
+        .modal-actions .cancel-button:hover {
+            background: #4b5563;
+        }
+
+        /* Loading Indicator */
+        #loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        #loading div {
+            background: #1e2a44;
+            color: #ffffff;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Error Message */
+        .error-message {
+            color: #ef4444;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .error-border {
+            border-color: #ef4444 !important;
+        }
+
+        /* Education and Experience Entries */
+        #education-entries > div,
+        #experience-entries > div {
+            padding: 1.25rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            background: #f9fafb;
+        }
+
+        #education-entries h3,
+        #experience-entries h3 {
+            font-weight: 500;
+            color: #1e2a44;
+            margin-bottom: 0.75rem;
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        #education-entries button,
+        #experience-entries button {
+            color: #ef4444;
+            font-size: 0.875rem;
+            background: none;
+        }
+
+        #education-entries button:hover,
+        #experience-entries button:hover {
+            color: #dc2626;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            body * {
+                visibility: hidden;
+            }
+
+            #resume-preview,
+            #resume-preview * {
+                visibility: visible;
+            }
+
+            #resume-preview {
+                position: absolute;
+                top: 0;
+                left: 0;
+                margin: 0;
+                padding: 0;
+                width: 210mm;
+                height: auto;
+                background: #ffffff;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        /* Theme Styles */
+        #resume-preview.modern h2 { border-bottom: 2px solid #3b82f6; }
+        #resume-preview.professional h2 { border-bottom: 2px solid #1e2a44; }
+        #resume-preview.elegant h2 { border-bottom: 2px solid #4b5563; }
+        #resume-preview.corporate h2 { border-bottom: 2px solid #1e2a44; }
+        #resume-preview.minimal h2 { border-bottom: none; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .font-size-control {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            #export-modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+
+            .export-options .form-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .export-options label {
+                flex: none;
+            }
+
+            .export-options select,
+            .export-options input[type="number"] {
+                width: 100%;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+
+            .modal-actions button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.75rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            .form-section h2,
+            #export-modal-content h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Resume Builder</h1>
+            <p>Create a professional resume with ease</p>
+        </header>
+
+        <div class="controls no-print">
+            <select id="theme-selector">
+                <option value="default">Default Theme</option>
+                <option value="modern">Modern Theme</option>
+                <option value="professional">Professional Theme</option>
+                <option value="elegant">Elegant Theme</option>
+                <option value="minimal">Minimal Theme</option>
+                <option value="corporate">Corporate Theme</option>
+            </select>
+            <select id="font-selector">
+                <option value="Inter">Inter</option>
+                <option value="Roboto">Roboto</option>
+                <option value="Poppins">Poppins</option>
+            </select>
+            <div class="font-size-control">
+                <label for="h1-font-size">H1 Size (pt):</label>
+                <input type="number" id="h1-font-size" min="8" max="48" value="20">
+            </div>
+            <div class="font-size-control">
+                <label for="h2-font-size">H2 Size (pt):</label>
+                <input type="number" id="h2-font-size" min="8" max="48" value="16">
+            </div>
+            <div class="font-size-control">
+                <label for="p-font-size">P Size (pt):</label>
+                <input type="number" id="p-font-size" min="8" max="48" value="12">
+            </div>
+            <select id="h1-color-selector">
+                <option value="black">H1: Black</option>
+                <option value="blue">H1: Blue</option>
+                <option value="grey">H1: Grey</option>
+            </select>
+            <select id="h2-color-selector">
+                <option value="black">H2: Black</option>
+                <option value="blue">H2: Blue</option>
+                <option value="grey">H2: Grey</option>
+            </select>
+            <select id="p-color-selector">
+                <option value="black">P: Black</option>
+                <option value="blue">P: Blue</option>
+                <option value="grey">P: Grey</option>
+            </select>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <form id="resume-form">
+                    <section>
+                        <h2>Personal Information</h2>
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone *</label>
+                            <input type="tel" id="phone" required placeholder="+1 (555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" placeholder="City, State, Country">
+                        </div>
+                        <div class="form-group">
+                            <label for="linkedin">LinkedIn URL</label>
+                            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                        </div>
+                        <div class="form-group">
+                            <label for="website">Website URL</label>
+                            <input type="url" id="website" placeholder="https://yourwebsite.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-picture">Profile Picture (Optional)</label>
+                            <input type="file" id="profile-picture" accept="image/*">
+                            <button type="button" onclick="removeProfilePicture()" class="remove-picture no-print">Remove Picture</button>
+                        </div>
+                    </section>
+
+                    <section>
+                        <h2>Professional Summary</h2>
+                        <textarea id="summary" rows="4" spellcheck="true" placeholder="A brief overview of your professional background..."></textarea>
+                    </section>
+
+                    <section>
+                        <h2>Education</h2>
+                        <div id="education-entries"></div>
+                        <button type="button" onclick="addEducation()">+ Add Education</button>
+                    </section>
+
+                    <section>
+                        <h2>Work Experience</h2>
+                        <div id="experience-entries"></div>
+                        <button type="button" onclick="addExperience()">+ Add Experience</button>
+                    </section>
+
+                    <section>
+                        <h2>Skills</h2>
+                        <div class="skill-input-group">
+                            <input type="text" id="skill-input" placeholder="Enter a skill">
+                            <button type="button" onclick="addSkill()">Add</button>
+                        </div>
+                        <div id="skills-container"></div>
+                    </section>
+
+                    <div class="form-actions">
+                        <button type="button" onclick="resetForm()" class="no-print">Clear Form</button>
+                        <button type="button" onclick="openPrintModal()">Export Options</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="preview-section">
+                <div id="resume-preview" aria-live="polite">
+                    <div id="profile-picture-preview" class="hidden"></div>
+                    <div class="personal-info">
+                        <h1 id="preview-name">Your Name</h1>
+                        <div class="contact-info">
+                            <span id="preview-email">email@example.com</span>
+                            <span id="preview-phone">+1 (555) 123-4567</span>
+                            <span id="preview-address">City, State</span>
+                            <span id="preview-linkedin" class="hidden">linkedin.com/in/yourprofile</span>
+                            <span id="preview-website" class="hidden">yourwebsite.com</span>
+                        </div>
+                    </div>
+
+                    <div id="preview-summary-section" class="hidden">
+                        <h2>Professional Summary</h2>
+                        <p id="preview-summary"></p>
+                    </div>
+
+                    <div id="preview-education-section" class="hidden">
+                        <h2>Education</h2>
+                        <div id="preview-education"></div>
+                    </div>
+
+                    <div id="preview-experience-section" class="hidden">
+                        <h2>Work Experience</h2>
+                        <div id="preview-experience"></div>
+                    </div>
+
+                    <div id="preview-skills-section" class="hidden">
+                        <h2>Skills</h2>
+                        <div id="preview-skills"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="export-modal" class="no-print">
+        <div id="export-modal-content">
+            <button class="modal-close" onclick="closePrintModal()" aria-label="Close export modal">×</button>
+            <h2>Export Resume</h2>
+            <div class="export-options">
+                <h3>Export Settings</h3>
+                <div class="form-group">
+                    <label for="export-page-size">Page Size</label>
+                    <select id="export-page-size">
+                        <option value="a4">A4 (210mm x 297mm)</option>
+                        <option value="letter">Letter (8.5in x 11in)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="export-margin-size">Page Margins (mm)</label>
+                    <input type="number" id="export-margin-size" min="5" max="20" value="10">
+                </div>
+                <div class="form-group">
+                    <label for="export-include-profile-picture">Include Profile Picture</label>
+                    <input type="checkbox" id="export-include-profile-picture" checked>
+                </div>
+            </div>
+            <div id="export-print-preview"></div>
+            <div class="modal-actions">
+                <button class="print-button" onclick="confirmPrint()">Print</button>
+                <button class="cancel-button" onclick="closePrintModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loading" class="hidden">
+        <div>Generating document...</div>
+    </div>
+
+    <script>
+        let educationCount = 0;
+        let experienceCount = 0;
+        let skills = [];
+        let profilePicture = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Initializing resume builder');
+            loadFromLocalStorage();
+            if (educationCount === 0) addEducation();
+            if (experienceCount === 0) addExperience();
+            updatePreview();
+            applyTheme(localStorage.getItem('resumeTheme') || 'default');
+            applyFont(localStorage.getItem('resumeFont') || 'Inter');
+            applyFontSize();
+            applyTextColor(
+                localStorage.getItem('resumeH1Color') || 'black',
+                localStorage.getItem('resumeH2Color') || 'black',
+                localStorage.getItem('resumePColor') || 'black'
+            );
+
+            // Event Listeners
+            document.getElementById('theme-selector').addEventListener('change', (e) => {
+                applyTheme(e.target.value);
+                saveToLocalStorage();
+                updatePrintPreview();
+            });
+            document.getElementById('font-selector').addEventListener('change', (e) => {
+                applyFont(e.target.value);
+                saveToLocalStorage();
+                updatePrintPreview();
+            });
+            ['h1-font-size', 'h2-font-size', 'p-font-size'].forEach(id => {
+                document.getElementById(id).addEventListener('input', () => {
+                    validateFontSize(document.getElementById(id));
+                    applyFontSize();
+                    saveToLocalStorage();
+                    updatePrintPreview();
+                });
+            });
+            ['h1-color-selector', 'h2-color-selector', 'p-color-selector'].forEach(id => {
+                document.getElementById(id).addEventListener('change', () => {
+                    applyTextColor(
+                        document.getElementById('h1-color-selector').value,
+                        document.getElementById('h2-color-selector').value,
+                        document.getElementById('p-color-selector').value
+                    );
+                    saveToLocalStorage();
+                    updatePrintPreview();
+                });
+            });
+            document.getElementById('profile-picture').addEventListener('change', handleProfilePictureUpload);
+            document.getElementById('resume-form').addEventListener('input', (e) => {
+                if (e.target.id !== 'profile-picture') {
+                    validateInput(e.target);
+                    updatePreview();
+                    saveToLocalStorage();
+                    updatePrintPreview();
+                }
+            });
+            document.getElementById('skill-input').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addSkill();
+                    updatePrintPreview();
+                }
+            });
+            document.getElementById('export-page-size')?.addEventListener('change', updatePrintPreview);
+            document.getElementById('export-margin-size')?.addEventListener('input', updatePrintPreview);
+            document.getElementById('export-include-profile-picture')?.addEventListener('change', updatePrintPreview);
+        });
+
+        // Debounce function
+        function debounce(fn, delay) {
+            let timeout;
+            return (...args) => {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => fn(...args), delay);
+            };
+        }
+
+        // Validate Font Size Input
+        function validateFontSize(input) {
+            const value = parseInt(input.value);
+            if (isNaN(value) || value < 8 || value > 48) {
+                input.classList.add('error-border');
+                if (!input.nextElementSibling?.classList.contains('error-message')) {
+                    input.insertAdjacentHTML('afterend', '<span class="error-message">Font size must be between 8 and 48 pt</span>');
+                }
+                return false;
+            }
+            input.classList.remove('error-border');
+            if (input.nextElementSibling?.classList.contains('error-message')) {
+                input.nextElementSibling.remove();
+            }
+            return true;
+        }
+
+        // Theme Customization
+        function applyTheme(theme) {
+            const preview = document.getElementById('resume-preview');
+            const printPreview = document.getElementById('export-print-preview');
+            const h1 = document.getElementById('preview-name');
+            const h2s = document.querySelectorAll('#resume-preview h2');
+            preview.className = '';
+            preview.classList.add(theme);
+
+            let fontFamily, h1Style, h2Style;
+            switch (theme) {
+                case 'modern':
+                    fontFamily = 'Roboto';
+                    h1Style = { fontWeight: '700', letterSpacing: '0.02em' };
+                    h2Style = { fontWeight: '600', letterSpacing: '0' };
+                    break;
+                case 'professional':
+                    fontFamily = 'Inter';
+                    h1Style = { fontWeight: '700', letterSpacing: '-0.015em' };
+                    h2Style = { fontWeight: '500', letterSpacing: '0' };
+                    break;
+                case 'elegant':
+                    fontFamily = 'Poppins';
+                    h1Style = { fontWeight: '600', letterSpacing: '0.02em' };
+                    h2Style = { fontWeight: '500', letterSpacing: '0' };
+                    break;
+                case 'minimal':
+                    fontFamily = 'Inter';
+                    h1Style = { fontWeight: '600', letterSpacing: '0' };
+                    h2Style = { fontWeight: '400', letterSpacing: '0' };
+                    break;
+                case 'corporate':
+                    fontFamily = 'Roboto';
+                    h1Style = { fontWeight: '700', letterSpacing: '-0.015em' };
+                    h2Style = { fontWeight: '500', letterSpacing: '0' };
+                    break;
+                default:
+                    fontFamily = 'Inter';
+                    h1Style = { fontWeight: '700', letterSpacing: '0' };
+                    h2Style = { fontWeight: '600', letterSpacing: '0' };
+                    break;
+            }
+
+            const selectedFont = document.getElementById('font-selector').value;
+            preview.style.fontFamily = selectedFont || fontFamily;
+            if (printPreview) printPreview.style.fontFamily = selectedFont || fontFamily;
+            Object.assign(h1.style, h1Style);
+            h2s.forEach(h2 => Object.assign(h2.style, h2Style));
+            applyFontSize();
+            applyTextColor(
+                document.getElementById('h1-color-selector').value,
+                document.getElementById('h2-color-selector').value,
+                document.getElementById('p-color-selector').value
+            );
+            localStorage.setItem('resumeTheme', theme);
+            updatePreview();
+            updatePrintPreview();
+        }
+
+        // Font Customization
+        function applyFont(font) {
+            const preview = document.getElementById('resume-preview');
+            const printPreview = document.getElementById('export-print-preview');
+            preview.style.fontFamily = font;
+            if (printPreview) printPreview.style.fontFamily = font;
+            localStorage.setItem('resumeFont', font);
+            updatePreview();
+            updatePrintPreview();
+        }
+
+        // Font Size Customization
+        function applyFontSize() {
+            const preview = document.getElementById('resume-preview');
+            const printPreview = document.getElementById('export-print-preview');
+            const h1 = document.getElementById('preview-name');
+            const h2s = document.querySelectorAll('#resume-preview h2');
+            const ps = document.querySelectorAll('#resume-preview p');
+            const textElements = document.querySelectorAll('#resume-preview .contact-info span');
+
+            const h1Size = parseInt(document.getElementById('h1-font-size').value) || 20;
+            const h2Size = parseInt(document.getElementById('h2-font-size').value) || 16;
+            const pSize = parseInt(document.getElementById('p-font-size').value) || 12;
+            const textSize = Math.max(8, Math.min(pSize - 2, 10));
+
+            h1.style.fontSize = `${h1Size}pt`;
+            h2s.forEach(h2 => h2.style.fontSize = `${h2Size}pt`);
+            ps.forEach(p => p.style.fontSize = `${pSize}pt`);
+            textElements.forEach(el => el.style.fontSize = `${textSize}pt`);
+
+            if (printPreview) {
+                const printH1 = printPreview.querySelector('h1');
+                if (printH1) printH1.style.fontSize = `${h1Size}pt`;
+                printPreview.querySelectorAll('h2').forEach(h2 => h2.style.fontSize = `${h2Size}pt`);
+                printPreview.querySelectorAll('p').forEach(p => p.style.fontSize = `${pSize}pt`);
+                printPreview.querySelectorAll('.contact-info span').forEach(el => el.style.fontSize = `${textSize}pt`);
+            }
+
+            localStorage.setItem('resumeH1FontSize', h1Size);
+            localStorage.setItem('resumeH2FontSize', h2Size);
+            localStorage.setItem('resumePFontSize', pSize);
+            updatePreview();
+            updatePrintPreview();
+        }
+
+        // Text Color Customization
+        function applyTextColor(h1Color, h2Color, pColor) {
+            const colorMap = {
+                black: '#1e2a44',
+                blue: '#3b82f6',
+                grey: '#6b7280'
+            };
+            const h1 = document.getElementById('preview-name');
+            const h2s = document.querySelectorAll('#resume-preview h2');
+            const ps = document.querySelectorAll('#resume-preview p');
+            const textElements = document.querySelectorAll('#resume-preview .contact-info span');
+
+            if (h1Color && colorMap[h1Color]) h1.style.color = colorMap[h1Color];
+            if (h2Color && colorMap[h2Color]) h2s.forEach(h2 => h2.style.color = colorMap[h2Color]);
+            if (pColor && colorMap[pColor]) {
+                ps.forEach(p => p.style.color = colorMap[pColor]);
+                textElements.forEach(el => el.style.color = colorMap[pColor]);
+            }
+
+            const printPreview = document.getElementById('export-print-preview');
+            if (printPreview) {
+                const printH1 = printPreview.querySelector('h1');
+                if (printH1 && h1Color && colorMap[h1Color]) printH1.style.color = colorMap[h1Color];
+                printPreview.querySelectorAll('h2').forEach(h2 => {
+                    if (h2Color && colorMap[h2Color]) h2.style.color = colorMap[h2Color];
+                });
+                printPreview.querySelectorAll('p').forEach(p => {
+                    if (pColor && colorMap[pColor]) p.style.color = colorMap[pColor];
+                });
+                printPreview.querySelectorAll('.contact-info span').forEach(el => {
+                    if (pColor && colorMap[pColor]) el.style.color = colorMap[pColor];
+                });
+            }
+
+            localStorage.setItem('resumeH1Color', h1Color);
+            localStorage.setItem('resumeH2Color', h2Color);
+            localStorage.setItem('resumePColor', pColor);
+            updatePreview();
+            updatePrintPreview();
+        }
+
+        // Profile Picture Handling
+        function handleProfilePictureUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profilePicture = e.target.result;
+                    console.log('Profile picture loaded');
+                    updatePreview();
+                    saveToLocalStorage();
+                    updatePrintPreview();
+                };
+                reader.onerror = function(e) {
+                    console.error('Error reading profile picture:', e);
+                    alert('Failed to load profile picture. Please try another image.');
+                    profilePicture = null;
+                    updatePreview();
+                    saveToLocalStorage();
+                    updatePrintPreview();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removeProfilePicture() {
+            profilePicture = null;
+            document.getElementById('profile-picture').value = '';
+            console.log('Profile picture removed');
+            updatePreview();
+            saveToLocalStorage();
+            updatePrintPreview();
+        }
+
+        // Add Education Entry
+        function addEducation() {
+            const container = document.getElementById('education-entries');
+            const entry = document.createElement('div');
+            entry.id = `education-${educationCount}`;
+            entry.innerHTML = `
+                <div class="entry-header">
+                    <h3>Education Entry ${educationCount + 1}</h3>
+                    <button type="button" onclick="removeEducation(${educationCount})">Delete</button>
+                </div>
+                <input type="text" placeholder="School/University">
+                <input type="text" placeholder="Degree">
+                <input type="text" placeholder="Location (e.g., City, State)">
+                <input type="text" placeholder="Year (e.g., 2018-2022)">
+            `;
+            container.appendChild(entry);
+            entry.querySelectorAll('input').forEach(input => {
+                input.addEventListener('input', () => {
+                    updatePreview();
+                    saveToLocalStorage();
+                    updatePrintPreview();
+                });
+            });
+            educationCount++;
+            updatePreview();
+            saveToLocalStorage();
+            updatePrintPreview();
+        }
+
+        function removeEducation(id) {
+            const entry = document.getElementById(`education-${id}`);
+            if (entry) entry.remove();
+            updatePreview();
+            saveToLocalStorage();
+            updatePrintPreview();
+        }
+
+        // Add Experience Entry
+        function addExperience() {
+            const container = document.getElementById('experience-entries');
+            const entry = document.createElement('div');
+            entry.id = `experience-${experienceCount}`;
+            entry.innerHTML = `
+                <div class="entry-header">
+                    <h3>Experience Entry ${experienceCount + 1}</h3>
+                    <button type="button" onclick="removeExperience(${experienceCount})">Delete</button>
+                </div>
+                <input type="text" placeholder="Job Title">
+                <input type="text" placeholder="Company">
+                <input type="text" placeholder="Location (e.g., City, State)">
+                <input type="text" placeholder="Duration (e.g., Jan 2020 - Present)">
+                <textarea rows="3" placeholder="Job description and responsibilities..." spellcheck="true"></textarea>
+            `;
+            container.appendChild(entry);
+            entry.querySelectorAll('input, textarea').forEach(input => {
+                input.addEventListener('input', () => {
+                    updatePreview();
+                    saveToLocalStorage();
+                    updatePrintPreview();
+                });
+            });
+            experienceCount++;
+            updatePreview();
+            saveToLocalStorage();
+            updatePrintPreview();
+        }
+
+        function removeExperience(id) {
+            const entry = document.getElementById(`experience-${id}`);
+            if (entry) entry.remove();
+            updatePreview();
+            saveToLocalStorage();
+            updatePrintPreview();
+        }
+
+        // Skills Management
+        function addSkill() {
+            const input = document.getElementById('skill-input');
+            const skill = input.value.trim();
+            if (skill && !skills.includes(skill)) {
+                skills.push(skill);
+                input.value = '';
+                updateSkillsDisplay();
+                updatePreview();
+                saveToLocalStorage();
+                updatePrintPreview();
+            }
+        }
+
+        function removeSkill(skill) {
+            skills = skills.filter(s => s !== skill);
+            updateSkillsDisplay();
+            updatePreview();
+            saveToLocalStorage();
+            updatePrintPreview();
+        }
+
+        function updateSkillsDisplay() {
+            const container = document.getElementById('skills-container');
+            container.innerHTML = skills.map(skill => `
+                <span class="skill-tag">
+                    ${skill}
+                    <button type="button" onclick="removeSkill('${skill.replace(/'/g, "\\'")}')">×</button>
+                </span>
+            `).join('');
+        }
+
+        // Form Validation
+        function validateInput(input) {
+            if (!input.value.trim() && input.required) {
+                input.classList.add('error-border');
+                if (!input.nextElementSibling?.classList.contains('error-message')) {
+                    input.insertAdjacentHTML('afterend', '<span class="error-message">This field is required</span>');
+                }
+                return false;
+            }
+            input.classList.remove('error-border');
+            if (input.nextElementSibling?.classList.contains('error-message')) {
+                input.nextElementSibling.remove();
+            }
+            return true;
+        }
+
+        // Auto-Save to LocalStorage
+        function saveToLocalStorage() {
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                linkedin: document.getElementById('linkedin').value,
+                website: document.getElementById('website').value,
+                summary: document.getElementById('summary').value,
+                profilePicture,
+                skills,
+                education: Array.from(document.querySelectorAll('#education-entries > div')).map(entry => {
+                    const inputs = entry.querySelectorAll('input');
+                    return {
+                        school: inputs[0].value,
+                        degree: inputs[1].value,
+                        location: inputs[2].value,
+                        year: inputs[3].value
+                    };
+                }),
+                experience: Array.from(document.querySelectorAll('#experience-entries > div')).map(entry => {
+                    const inputs = entry.querySelectorAll('input');
+                    const textarea = entry.querySelector('textarea');
+                    return {
+                        title: inputs[0].value,
+                        company: inputs[1].value,
+                        location: inputs[2].value,
+                        duration: inputs[3].value,
+                        description: textarea.value
+                    };
+                }),
+                theme: document.getElementById('theme-selector').value,
+                font: document.getElementById('font-selector').value,
+                h1FontSize: document.getElementById('h1-font-size').value,
+                h2FontSize: document.getElementById('h2-font-size').value,
+                pFontSize: document.getElementById('p-font-size').value,
+                h1Color: document.getElementById('h1-color-selector').value,
+                h2Color: document.getElementById('h2-color-selector').value,
+                pColor: document.getElementById('p-color-selector').value,
+                pageSize: document.getElementById('export-page-size')?.value || 'a4',
+                marginSize: document.getElementById('export-margin-size')?.value || '10',
+                includeProfilePicture: document.getElementById('export-include-profile-picture')?.checked ?? true
+            };
+            localStorage.setItem('resumeData', JSON.stringify(formData));
+        }
+
+        function loadFromLocalStorage() {
+            const savedData = JSON.parse(localStorage.getItem('resumeData'));
+            if (savedData) {
+                document.getElementById('fullName').value = savedData.fullName || '';
+                document.getElementById('email').value = savedData.email || '';
+                document.getElementById('phone').value = savedData.phone || '';
+                document.getElementById('address').value = savedData.address || '';
+                document.getElementById('linkedin').value = savedData.linkedin || '';
+                document.getElementById('website').value = savedData.website || '';
+                document.getElementById('summary').value = savedData.summary || '';
+                profilePicture = savedData.profilePicture || null;
+                skills = savedData.skills || [];
+                updateSkillsDisplay();
+
+                document.getElementById('theme-selector').value = savedData.theme || 'default';
+                document.getElementById('font-selector').value = savedData.font || 'Inter';
+                document.getElementById('h1-font-size').value = savedData.h1FontSize || '20';
+                document.getElementById('h2-font-size').value = savedData.h2FontSize || '16';
+                document.getElementById('p-font-size').value = savedData.pFontSize || '12';
+                document.getElementById('h1-color-selector').value = savedData.h1Color || 'black';
+                document.getElementById('h2-color-selector').value = savedData.h2Color || 'black';
+                document.getElementById('p-color-selector').value = savedData.pColor || 'black';
+                if (document.getElementById('export-page-size')) document.getElementById('export-page-size').value = savedData.pageSize || 'a4';
+                if (document.getElementById('export-margin-size')) document.getElementById('export-margin-size').value = savedData.marginSize || '10';
+                if (document.getElementById('export-include-profile-picture')) document.getElementById('export-include-profile-picture').checked = savedData.includeProfilePicture ?? true;
+
+                educationCount = 0;
+                document.getElementById('education-entries').innerHTML = '';
+                savedData.education?.forEach(edu => {
+                    addEducation();
+                    const entry = document.getElementById(`education-${educationCount - 1}`);
+                    const inputs = entry.querySelectorAll('input');
+                    inputs[0].value = edu.school || '';
+                    inputs[1].value = edu.degree || '';
+                    inputs[2].value = edu.location || '';
+                    inputs[3].value = edu.year || '';
+                });
+
+                experienceCount = 0;
+                document.getElementById('experience-entries').innerHTML = '';
+                savedData.experience?.forEach(exp => {
+                    addExperience();
+                    const entry = document.getElementById(`experience-${experienceCount - 1}`);
+                    const inputs = entry.querySelectorAll('input');
+                    const textarea = entry.querySelector('textarea');
+                    inputs[0].value = exp.title || '';
+                    inputs[1].value = exp.company || '';
+                    inputs[2].value = exp.location || '';
+                    inputs[3].value = exp.duration || '';
+                    textarea.value = exp.description || '';
+                });
+            }
+            updatePrintPreview();
+        }
+
+        // Sort Entries by Year
+        function parseYear(yearStr) {
+            if (!yearStr) return 0;
+            const match = yearStr.match(/(\d{4})/g);
+            return match ? parseInt(match[match.length - 1]) : 0;
+        }
+
+        function sortEntries(entries, yearField) {
+            return entries.sort((a, b) => parseYear(b[yearField]) - parseYear(a[yearField]));
+        }
+
+        // Update Preview
+        const updatePreview = debounce(() => {
+            console.log('Updating preview');
+            requestAnimationFrame(() => {
+                const requiredFields = ['fullName', 'phone'].map(id => document.getElementById(id));
+                let isValid = true;
+                requiredFields.forEach(field => {
+                    if (!validateInput(field)) isValid = false;
+                });
+
+                ['h1-font-size', 'h2-font-size', 'p-font-size'].forEach(id => {
+                    validateFontSize(document.getElementById(id));
+                });
+
+                applyTheme(document.getElementById('theme-selector').value);
+                applyFont(document.getElementById('font-selector').value);
+                applyFontSize();
+                applyTextColor(
+                    document.getElementById('h1-color-selector').value,
+                    document.getElementById('h2-color-selector').value,
+                    document.getElementById('p-color-selector').value
+                );
+
+                const profilePicturePreview = document.getElementById('profile-picture-preview');
+                if (profilePicture) {
+                    profilePicturePreview.classList.remove('hidden');
+                    profilePicturePreview.innerHTML = `<img src="${profilePicture}" alt="Profile Picture">`;
+                } else {
+                    profilePicturePreview.classList.add('hidden');
+                    profilePicturePreview.innerHTML = '';
+                }
+
+                document.getElementById('preview-name').textContent = document.getElementById('fullName').value || 'Your Name';
+                const email = document.getElementById('email').value;
+                document.getElementById('preview-email').textContent = email || 'email@example.com';
+                document.getElementById('preview-email').classList.toggle('hidden', !email);
+                document.getElementById('preview-phone').textContent = document.getElementById('phone').value || '+1 (555) 123-4567';
+                document.getElementById('preview-address').textContent = document.getElementById('address').value || 'City, State';
+                const linkedin = document.getElementById('linkedin').value;
+                document.getElementById('preview-linkedin').textContent = linkedin || 'linkedin.com/in/yourprofile';
+                document.getElementById('preview-linkedin').classList.toggle('hidden', !linkedin);
+                const website = document.getElementById('website').value;
+                document.getElementById('preview-website').textContent = website || 'yourwebsite.com';
+                document.getElementById('preview-website').classList.toggle('hidden', !website);
+
+                const summary = document.getElementById('summary').value;
+                const summarySection = document.getElementById('preview-summary-section');
+                if (summary) {
+                    summarySection.classList.remove('hidden');
+                    document.getElementById('preview-summary').textContent = summary;
+                } else {
+                    summarySection.classList.add('hidden');
+                }
+
+                const educationEntries = Array.from(document.querySelectorAll('#education-entries > div')).map(entry => {
+                    const inputs = entry.querySelectorAll('input');
+                    return {
+                        school: inputs[0].value,
+                        degree: inputs[1].value,
+                        location: inputs[2].value,
+                        year: inputs[3].value
+                    };
+                });
+                const educationPreview = document.getElementById('preview-education');
+                const educationSection = document.getElementById('preview-education-section');
+                const sortedEducation = sortEntries(educationEntries, 'year');
+                let educationHTML = '';
+                sortedEducation.forEach(entry => {
+                    if (entry.school || entry.degree || entry.location || entry.year) {
+                        educationHTML += `
+                            <div>
+                                <div class="font-semibold">${entry.school || 'School/University'}</div>
+                                <div>${entry.degree || 'Degree'}</div>
+                                <div>${entry.location || 'Location'}</div>
+                                <div>${entry.year || 'Year'}</div>
+                            </div>
+                        `;
+                    }
+                });
+                educationSection.classList.toggle('hidden', !educationHTML);
+                educationPreview.innerHTML = educationHTML;
+
+                const experienceEntries = Array.from(document.querySelectorAll('#experience-entries > div')).map(entry => {
+                    const inputs = entry.querySelectorAll('input');
+                    const textarea = entry.querySelector('textarea');
+                    return {
+                        title: inputs[0].value,
+                        company: inputs[1].value,
+                        location: inputs[2].value,
+                        duration: inputs[3].value,
+                        description: textarea.value
+                    };
+                });
+                const experiencePreview = document.getElementById('preview-experience');
+                const experienceSection = document.getElementById('preview-experience-section');
+                const sortedExperience = sortEntries(experienceEntries, 'duration');
+                let experienceHTML = '';
+                sortedExperience.forEach(entry => {
+                    if (entry.title || entry.company) {
+                        experienceHTML += `
+                            <div>
+                                <div class="font-semibold">${entry.title || 'Job Title'}</div>
+                                <div>${entry.company || 'Company'}</div>
+                                <div>${entry.location || 'Location'}</div>
+                                <div>${entry.duration || 'Duration'}</div>
+                                ${entry.description ? `<p>${entry.description}</p>` : ''}
+                            </div>
+                        `;
+                    }
+                });
+                experienceSection.classList.toggle('hidden', !experienceHTML);
+                experiencePreview.innerHTML = experienceHTML;
+
+                const skillsSection = document.getElementById('preview-skills-section');
+                const skillsPreview = document.getElementById('preview-skills');
+                if (skills.length > 0) {
+                    skillsSection.classList.remove('hidden');
+                    skillsPreview.innerHTML = skills.map(skill => `
+                        <span>${skill}</span>
+                    `).join('');
+                } else {
+                    skillsSection.classList.add('hidden');
+                }
+            });
+        }, 300);
+
+        // Update Print Preview
+        const updatePrintPreview = debounce(() => {
+            console.log('Updating print preview');
+            try {
+                const printPreview = document.getElementById('export-print-preview');
+                const resumePreview = document.getElementById('resume-preview');
+                if (!printPreview || !resumePreview) return;
+
+                const pageSize = document.getElementById('export-page-size')?.value || 'a4';
+                const marginSize = parseInt(document.getElementById('export-margin-size')?.value) || 10;
+                const includeProfilePicture = document.getElementById('export-include-profile-picture')?.checked ?? true;
+
+                printPreview.innerHTML = resumePreview.innerHTML;
+                printPreview.style.fontFamily = resumePreview.style.fontFamily;
+                printPreview.style.background = '#ffffff';
+                printPreview.style.boxSizing = 'border-box';
+                printPreview.style.position = 'relative';
+                printPreview.style.top = '0';
+                printPreview.style.left = '0';
+                printPreview.style.margin = '0';
+
+                const dimensions = pageSize === 'a4' ? { width: '210mm', height: '297mm' } : { width: '8.5in', height: '11in' };
+                printPreview.style.width = dimensions.width;
+                printPreview.style.minHeight = dimensions.height;
+                printPreview.style.padding = `${marginSize}mm`;
+
+                const printProfilePic = printPreview.querySelector('#profile-picture-preview');
+                if (printProfilePic && !includeProfilePicture) {
+                    printProfilePic.classList.add('hidden');
+                }
+
+                applyFontSize();
+                applyTextColor(
+                    document.getElementById('h1-color-selector').value,
+                    document.getElementById('h2-color-selector').value,
+                    document.getElementById('p-color-selector').value
+                );
+                applyTheme(document.getElementById('theme-selector').value);
+
+                printPreview.querySelectorAll('div, h1, h2, p').forEach(el => {
+                    el.style.pageBreakBefore = 'auto';
+                    el.style.pageBreakAfter = 'auto';
+                    el.style.pageBreakInside = 'auto';
+                });
+            } catch (error) {
+                console.error('Error in updatePrintPreview:', error);
+            }
+        }, 300);
+
+        // Print Modal Functions
+        function openPrintModal() {
+            console.log('Opening export modal');
+            const modal = document.getElementById('export-modal');
+            modal.style.display = 'flex';
+            updatePrintPreview();
+        }
+
+        function closePrintModal() {
+            console.log('Closing export modal');
+            document.getElementById('export-modal').style.display = 'none';
+        }
+
+        function confirmPrint() {
+            console.log('Printing resume');
+            const preview = document.getElementById('resume-preview');
+            const pageSize = document.getElementById('export-page-size')?.value || 'a4';
+            const marginSize = parseInt(document.getElementById('export-margin-size')?.value) || 10;
+            const includeProfilePicture = document.getElementById('export-include-profile-picture')?.checked ?? true;
+
+            const originalStyles = {
+                position: preview.style.position,
+                top: preview.style.top,
+                left: preview.style.left,
+                maxHeight: preview.style.maxHeight,
+                overflowY: preview.style.overflowY,
+                width: preview.style.width,
+                padding: preview.style.padding,
+                margin: preview.style.margin
+            };
+
+            preview.style.background = '#ffffff';
+            preview.style.position = 'absolute';
+            preview.style.top = '0';
+            preview.style.left = '0';
+            preview.style.maxHeight = 'none';
+            preview.style.overflowY = 'visible';
+            preview.style.boxSizing = 'border-box';
+            preview.style.margin = '0';
+            preview.style.padding = `${marginSize}mm`;
+            preview.style.width = pageSize === 'a4' ? '210mm' : '8.5in';
+
+            if (!includeProfilePicture) {
+                const profilePic = document.getElementById('profile-picture-preview');
+                if (profilePic) profilePic.classList.add('hidden');
+            }
+
+            applyFont(document.getElementById('font-selector').value);
+            applyFontSize();
+            applyTextColor(
+                document.getElementById('h1-color-selector').value,
+                document.getElementById('h2-color-selector').value,
+                document.getElementById('p-color-selector').value
+            );
+            applyTheme(document.getElementById('theme-selector').value);
+
+            preview.querySelectorAll('div, h1, h2, p').forEach(el => {
+                el.style.pageBreakBefore = 'auto';
+                el.style.pageBreakAfter = 'auto';
+                el.style.pageBreakInside = 'auto';
+            });
+
+            window.print();
+
+            Object.assign(preview.style, originalStyles);
+            if (!includeProfilePicture) {
+                const profilePic = document.getElementById('profile-picture-preview');
+                if (profilePic && profilePicture) profilePic.classList.remove('hidden');
+            }
+
+            closePrintModal();
+        }
+
+        // Reset Form
+        function resetForm() {
+            console.log('Resetting form');
+            document.getElementById('resume-form').reset();
+            document.getElementById('education-entries').innerHTML = '';
+            document.getElementById('experience-entries').innerHTML = '';
+            document.getElementById('skills-container').innerHTML = '';
+            document.getElementById('profile-picture').value = '';
+            skills = [];
+            educationCount = 0;
+            experienceCount = 0;
+            profilePicture = null;
+            document.getElementById('theme-selector').value = 'default';
+            document.getElementById('font-selector').value = 'Inter';
+            document.getElementById('h1-font-size').value = '20';
+            document.getElementById('h2-font-size').value = '16';
+            document.getElementById('p-font-size').value = '12';
+            document.getElementById('h1-color-selector').value = 'black';
+            document.getElementById('h2-color-selector').value = 'black';
+            document.getElementById('p-color-selector').value = 'black';
+            if (document.getElementById('export-page-size')) document.getElementById('export-page-size').value = 'a4';
+            if (document.getElementById('export-margin-size')) document.getElementById('export-margin-size').value = '10';
+            if (document.getElementById('export-include-profile-picture')) document.getElementById('export-include-profile-picture').checked = true;
+            localStorage.removeItem('resumeData');
+            addEducation();
+            addExperience();
+            updatePreview();
+            updatePrintPreview();
+        }
+    </script>
+</body>
+</html>
